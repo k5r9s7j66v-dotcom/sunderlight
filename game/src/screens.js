@@ -2,6 +2,10 @@
 // the duel, which shows a win and a loss in their own words.
 import { ASPECTS, ASPECT_IDS, aspectGlyph } from './aspects.js';
 import { KEYWORDS } from './cards.js';
+import { createCardElement } from './card-view.js';
+
+/** The cards the title screen fans out, one of each aspect twice over. */
+const SHOWCASE = ['ember-drake', 'leviathan', 'elder-oak', 'tempest', 'scorch', 'thornwall'];
 
 function aspectCards() {
   return ASPECT_IDS.map((id) => {
@@ -15,12 +19,25 @@ function aspectCards() {
   }).join('');
 }
 
+/** Lay the showcase cards out in a shallow arc, so the title shows real cards at their best. */
+function fillFan(fan) {
+  const middle = (SHOWCASE.length - 1) / 2;
+  SHOWCASE.forEach((cardId, index) => {
+    const element = createCardElement(cardId, `title-${index}`);
+    const offset = index - middle;
+    element.classList.add('no-motion');
+    element.style.transform = `translateY(${(Math.abs(offset) * 7).toFixed(1)}px) rotate(${(offset * 3.5).toFixed(1)}deg)`;
+    fan.append(element);
+  });
+}
+
 export function showTitle(overlays, { difficulty, onStart, onHowTo, onDifficulty }) {
   overlays.innerHTML = `
     <div class="overlay title">
       <div class="title-card">
         <div class="title-name">SUNDERLIGHT</div>
         <div class="title-tag">a duel of four aspects</div>
+        <div class="title-fan" data-role="fan"></div>
         <div class="title-aspects">${aspectCards()}</div>
         <div class="title-actions">
           <button class="button" data-role="start" type="button">Begin the duel</button>
@@ -30,6 +47,7 @@ export function showTitle(overlays, { difficulty, onStart, onHowTo, onDifficulty
         <div class="title-foot">Twenty heart each · three lanes · every card you play wakes the units of its aspect · the enemy shows its next turn before you move</div>
       </div>
     </div>`;
+  fillFan(overlays.querySelector('[data-role="fan"]'));
   overlays.querySelector('[data-role="start"]').addEventListener('click', onStart);
   overlays.querySelector('[data-role="how"]').addEventListener('click', onHowTo);
   overlays.querySelector('[data-role="difficulty"]').addEventListener('click', onDifficulty);

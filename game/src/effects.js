@@ -56,18 +56,18 @@ export function createSparks(canvas) {
       launch();
     },
     /** A shower from above, for the flourish a won duel ends on. */
-    shower(colors, count = 170) {
+    shower(colors, count = 210) {
       for (let index = 0; index < count; index += 1) {
         sparks.push({
           x: 60 + Math.random() * 1160,
-          y: -20 + Math.random() * 220,
-          vx: (Math.random() - 0.5) * 2.4,
-          vy: 2.2 + Math.random() * 3.4,
-          gravity: 0.035,
-          size: 3.2 + Math.random() * 4.2,
+          y: -30 + Math.random() * 360,
+          vx: (Math.random() - 0.5) * 2.2,
+          vy: 1.3 + Math.random() * 2.2,
+          gravity: 0.02,
+          size: 3.4 + Math.random() * 4.4,
           color: colors[index % colors.length],
-          life: 90 + Math.random() * 70,
-          span: 160,
+          life: 150 + Math.random() * 90,
+          span: 260,
         });
       }
       for (let index = 0; index < 46; index += 1) {

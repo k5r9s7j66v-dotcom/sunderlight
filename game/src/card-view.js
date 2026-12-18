@@ -1,32 +1,14 @@
 // What a card looks like: the parchment face with its cost gem, aspect mark, emblem, name and
 // numbers, and the lantern back the enemy's hand is dealt face down.
 import { ASPECTS, aspectGlyph } from './aspects.js';
+import { cardArt } from './card-art.js';
 import { KEYWORDS, cardOf } from './cards.js';
-import { hashText } from './random.js';
 
 export const iconSword = () => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 2 9 13l-2-2-2 2 3 3-4 4 2 2 4-4 3 3 2-2-2-2 11-11Z" fill="currentColor"/></svg>`;
 export const iconHeart = () => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21C5 15 2 11.5 2 7.6 2 4.9 4.1 3 6.6 3c1.8 0 3.6 1 5.4 3 1.8-2 3.6-3 5.4-3C19.9 3 22 4.9 22 7.6 22 11.5 19 15 12 21Z" fill="currentColor"/></svg>`;
 export const iconEmber = () => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1 21 12 12 23 3 12Z" fill="#ffd24a" stroke="#5a3f08" stroke-width="1.6"/><path d="M12 6 16 12 12 18 8 12Z" fill="#fff3b8"/></svg>`;
 export const iconShield = () => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 21 5v7c0 5-4 8.4-9 10-5-1.6-9-5-9-10V5Z" fill="#5ac8ff" stroke="#0d3550" stroke-width="1.5"/></svg>`;
 export const iconLantern = () => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6v2h-6ZM7 7h10l2 3v7l-2 3H7l-2-3v-7Z" fill="none" stroke="#ffd24a" stroke-width="1.6"/><circle cx="12" cy="13.5" r="3.4" fill="#ffd24a"/><path d="M9 21h6" stroke="#ffd24a" stroke-width="1.6" stroke-linecap="round"/></svg>`;
-
-/** The emblem a card wears on its art panel: its aspect's mark, ringed by marks of its own. */
-export function cardArt(definition) {
-  const aspect = ASPECTS[definition.aspect];
-  const seed = hashText(definition.id);
-  const marks = [];
-  const count = 3 + (seed % 3);
-  const turn = (seed % 360) * (Math.PI / 180);
-  for (let index = 0; index < count; index += 1) {
-    const angle = turn + (index / count) * Math.PI * 2;
-    const x = 20 + Math.cos(angle) * 15;
-    const y = 20 + Math.sin(angle) * 13;
-    const size = 1.6 + ((seed >> (index * 2)) % 3) * 0.7;
-    marks.push(`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${size.toFixed(1)}" fill="${aspect.pale}" opacity="0.85"/>`);
-  }
-  const glyph = aspectGlyph(aspect, 22).replace('<svg', '<svg x="9" y="9"');
-  return `<svg viewBox="0 0 40 40" aria-hidden="true">${marks}${glyph}</svg>`;
-}
 
 function faceMarkup(definition) {
   const aspect = ASPECTS[definition.aspect];
